@@ -1,0 +1,93 @@
+- main [ref=e4]:
+  - region "配速7.5 海尔 2023 青岛马拉松" [ref=e5]:
+    - img "配速7.5 青岛马拉松传播海报" [ref=e6]
+  - navigation "内容导航" [ref=e7]:
+    - button "📊 超燃数据" [ref=e8] [cursor=pointer]:
+      - generic [ref=e9]: 📊
+      - generic [ref=e10]: 超燃数据
+    - button "🎬 内容矩阵" [active] [ref=e11] [cursor=pointer]:
+      - generic [ref=e12]: 🎬
+      - generic [ref=e13]: 内容矩阵
+    - button "🤝 合作品牌" [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: 🤝
+      - generic [ref=e16]: 合作品牌
+    - button "⭐ 嘉宾阵容" [ref=e17] [cursor=pointer]:
+      - generic [ref=e18]: ⭐
+      - generic [ref=e19]: 嘉宾阵容
+  - generic [ref=e20]:
+    - generic [ref=e87]:
+      - heading "一、品牌定制直播——沉浸式赛事狂欢" [level=2] [ref=e89]
+      - generic [ref=e90]:
+        - article [ref=e91]:
+          - heading "#与爱同行，共赴美好# （2023劲酒）" [level=3] [ref=e92]
+          - paragraph [ref=e93]: 朱迅与跑友家庭同跑，将品牌温情与健康理念融合，打造「家庭跑」主题直播。
+        - article [ref=e95]:
+          - heading "#奔跑海尔 乘风向上# （2023、2024海尔）" [level=3] [ref=e96]
+          - paragraph [ref=e97]: 将海尔智慧家庭场景植入赛道，从赛事包揭秘到跑者之家，让品牌成为跑者的「隐形陪跑员」。
+    - generic [ref=e99]:
+      - heading "二、系列短视频——多元主题叙事，覆盖跑者全场景" [level=2] [ref=e101]
+      - generic [ref=e102]:
+        - heading "1、赛事纪实类：还原马拉松最真实的热血与陪伴" [level=3] [ref=e103]
+        - generic [ref=e104]:
+          - article [ref=e105]:
+            - heading "赛事包“大揭秘”" [level=4] [ref=e106]
+            - paragraph [ref=e107]: 朱迅开箱参赛包，带出品牌补给、装备，自然种草。
+            - text: （2024年青马、2025青马）
+          - article [ref=e108]:
+            - heading "《青马回忆录》Vlog" [level=4] [ref=e109]
+            - paragraph [ref=e110]: 记录跑道上不同年龄跑者的热爱，传递品牌陪伴感。
+            - text: （2024年青马）
+          - article [ref=e111]:
+            - heading "赛前集结 & 现场Vlog" [level=4] [ref=e112]
+            - paragraph [ref=e113]: 从早餐准备到冲线时刻，沉浸式展现马拉松当天的完整故事线。
+            - text: （2025秦马）
+      - generic [ref=e114]:
+        - heading "2、产品场景类：让功能自然种草" [level=3] [ref=e115]
+        - paragraph [ref=e116]: 以「赛前-赛中-赛后」为主线，让智能家电成为跑者故事的一部分。（2025青马）
+        - generic [ref=e117]:
+          - article [ref=e118]:
+            - heading "洗护篇" [level=4] [ref=e119]
+            - paragraph [ref=e120]: 赛前战袍分开洗护，焕新开跑。
+          - article [ref=e121]:
+            - heading "沐浴篇" [level=4] [ref=e122]
+            - paragraph [ref=e123]: 运动后健康用水，海尔热水器保驾护航。
+          - article [ref=e124]:
+            - heading "空气篇" [level=4] [ref=e125]
+            - paragraph [ref=e126]: 赛前安睡妙招，海尔空调助你睡个好觉。
+          - article [ref=e127]:
+            - heading "饮食篇" [level=4] [ref=e128]
+            - paragraph [ref=e129]: 赛前饮食健康攻略，海尔冰箱护航营养。
+      - generic [ref=e130]:
+        - heading "3、科技体验类：科技赋能运动未来" [level=3] [ref=e131]
+        - generic [ref=e132]:
+          - article [ref=e133]:
+            - heading "马博会奇遇记" [level=4] [ref=e134]
+            - paragraph [ref=e135]: 朱迅探访海尔AI摄影馆、AI运动外骨骼机器人，解锁科技跑步新体验。
+            - text: （2026青马）
+          - article [ref=e136]:
+            - heading "跑者之家探访" [level=4] [ref=e137]
+            - paragraph [ref=e138]: AI智慧生活体验，将家电功能转化为「跑后恢复」解决方案。
+            - text: （2025青马、2026青马）
+      - generic [ref=e139]:
+        - heading "4、情感哲思类：用跑步金句破圈，打动人心" [level=3] [ref=e140]
+        - generic [ref=e141]:
+          - article [ref=e142]:
+            - paragraph [ref=e143]: “如果你被生活压得喘不过气，跑步会教会你呼吸；当你觉得无法呼吸的时候，就调整你的配速。”
+          - article [ref=e144]:
+            - paragraph [ref=e145]: “我将见你未见的世界，写你未写的诗篇。”
+          - article [ref=e146]:
+            - paragraph [ref=e147]: “做人知行合一，做事知难而进，生活知足常乐。”
+    - generic [ref=e148]:
+      - heading "三、高端访谈——精神共鸣" [level=2] [ref=e150]
+      - generic [ref=e151]:
+        - article [ref=e152]:
+          - heading "《一场跑者之间的对话——60 70 80跑友漫谈》 （2025秦皇岛）" [level=3] [ref=e154]
+          - paragraph [ref=e155]: 三代跑者对话马拉松与人生，金句频出。
+        - article [ref=e156]:
+          - heading "《奔跑的奇迹》 （2026石家庄）" [level=3] [ref=e158]
+          - paragraph [ref=e159]: 基普乔格、魏立华、励建安、朱迅同台，探讨个体、企业与人类的奇迹。
+  - generic [ref=e82]:
+    - strong [ref=e83]: 配速7.5
+    - paragraph [ref=e84]: 央视级体育内容IP × 城市马拉松 × 品牌营销解决方案
+    - paragraph [ref=e85]: 中央广播电视总台 · 文艺节目中心
+    - generic [ref=e86]: © 2026 配速7.5 All rights reserved

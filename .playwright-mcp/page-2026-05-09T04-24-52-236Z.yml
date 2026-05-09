@@ -1,0 +1,77 @@
+- main [ref=e4]:
+  - region "配速7.5 海尔 2023 青岛马拉松" [ref=e5]:
+    - img "配速7.5 青岛马拉松传播海报" [ref=e6]
+  - navigation "内容导航" [ref=e7]:
+    - button "📊 超燃数据" [ref=e8] [cursor=pointer]:
+      - generic [ref=e9]: 📊
+      - generic [ref=e10]: 超燃数据
+    - button "🎬 内容矩阵" [ref=e11] [cursor=pointer]:
+      - generic [ref=e12]: 🎬
+      - generic [ref=e13]: 内容矩阵
+    - button "🤝 合作品牌" [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: 🤝
+      - generic [ref=e16]: 合作品牌
+    - button "⭐ 嘉宾阵容" [ref=e17] [cursor=pointer]:
+      - generic [ref=e18]: ⭐
+      - generic [ref=e19]: 嘉宾阵容
+  - generic [ref=e20]:
+    - generic [ref=e21]:
+      - heading "核心产出" [level=2] [ref=e24]
+      - generic [ref=e25]:
+        - article [ref=e26]:
+          - generic [ref=e27]: "3"
+          - generic [ref=e28]: 场直播
+        - article [ref=e29]:
+          - generic [ref=e30]: 30+
+          - generic [ref=e31]: 条短视频
+        - article [ref=e32]:
+          - generic [ref=e33]: "2"
+          - generic [ref=e34]: 场高端对谈
+      - generic [ref=e35]:
+        - article [ref=e36]:
+          - generic [ref=e37]: 10亿+
+          - generic [ref=e38]: 全网曝光总量
+        - article [ref=e39]:
+          - generic [ref=e40]: 850万+
+          - generic [ref=e41]: 直播观看总量
+        - article [ref=e42]:
+          - generic [ref=e43]: 400万+
+          - generic [ref=e44]: 短视频互动总量
+    - generic [ref=e45]:
+      - heading "全媒体分发矩阵" [level=2] [ref=e48]
+      - paragraph [ref=e49]: 《配速7.5》在央视文艺、央视体育、央视频、抖音、快手、微博、视频号、优酷视频、腾讯视频、百度、QQ 等平台同步直播与短视频分发，实现国家级媒体与头部商业平台全覆盖，以体育精神融合城市人文，呈现高品质内容。
+      - generic [ref=e50]:
+        - generic [ref=e51]: 央视文艺
+        - generic [ref=e52]: 央视体育
+        - generic [ref=e53]: 央视频
+        - generic [ref=e54]: 抖音
+        - generic [ref=e55]: 快手
+        - generic [ref=e56]: 微博
+        - generic [ref=e57]: 视频号
+        - generic [ref=e58]: 优酷视频
+        - generic [ref=e59]: 腾讯视频
+        - generic [ref=e60]: 百度
+        - generic [ref=e61]: QQ
+    - generic [ref=e62]:
+      - heading "爆款单点数据" [level=2] [ref=e65]
+      - generic [ref=e66]:
+        - article [ref=e67]:
+          - generic [ref=e69]:
+            - paragraph [ref=e70]: 单场直播最高观看
+            - strong [ref=e71]: 482.8万
+            - generic [ref=e72]: 2023年劲酒主视觉
+        - article [ref=e73]:
+          - generic [ref=e75]:
+            - paragraph [ref=e76]: 单条短视频最高互动
+            - strong [ref=e77]: 179.7万
+            - generic [ref=e78]: 《跑者说·迅》
+        - article [ref=e79]:
+          - generic [ref=e81]:
+            - paragraph [ref=e82]: 单场访谈最高互动
+            - strong [ref=e83]: 18.7万
+            - generic [ref=e84]: 2026石家庄《奔跑的奇迹》
+  - generic [ref=e85]:
+    - strong [ref=e86]: 配速7.5
+    - paragraph [ref=e87]: 央视级体育内容IP × 城市马拉松 × 品牌营销解决方案
+    - paragraph [ref=e88]: 中央广播电视总台 · 文艺节目中心
+    - generic [ref=e89]: © 2026 配速7.5 All rights reserved

@@ -1,0 +1,56 @@
+- main [ref=e4]:
+  - region "配速7.5 海尔 2023 青岛马拉松" [ref=e5]:
+    - img "配速7.5 青岛马拉松传播海报" [ref=e6]
+  - navigation "内容导航" [ref=e7]:
+    - button "📊 超燃数据" [ref=e8] [cursor=pointer]:
+      - generic [ref=e9]: 📊
+      - generic [ref=e10]: 超燃数据
+    - button "🎬 内容矩阵" [ref=e11] [cursor=pointer]:
+      - generic [ref=e12]: 🎬
+      - generic [ref=e13]: 内容矩阵
+    - button "🤝 合作品牌" [active] [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: 🤝
+      - generic [ref=e16]: 合作品牌
+    - button "⭐ 嘉宾阵容" [ref=e17] [cursor=pointer]:
+      - generic [ref=e18]: ⭐
+      - generic [ref=e19]: 嘉宾阵容
+  - generic [ref=e20]:
+    - generic [ref=e213]:
+      - heading "海尔×青岛马拉松" [level=2] [ref=e216]
+      - generic [ref=e217]: 2023年-2026年 | 科技让奔跑更美好
+      - generic [ref=e218]:
+        - article [ref=e219]:
+          - heading "2023年" [level=3] [ref=e220]
+          - paragraph [ref=e221]: 首次亮相即引爆话题，海尔智慧家庭场景与马拉松赛道深度融合。
+        - article [ref=e222]:
+          - heading "2024年" [level=3] [ref=e223]
+          - paragraph [ref=e224]: 定制直播《奔跑海尔 乘风向上》，地方主流媒体倾力支持、全城联动，话题阅读量7.8亿，直播观看369万。
+        - article [ref=e225]:
+          - heading "2025年" [level=3] [ref=e226]
+          - paragraph [ref=e227]: 4条赛事定制短视频+4条品牌短视频，以完整叙事展现海尔家电如何为跑者保驾护航。
+        - article [ref=e228]:
+          - heading "2026年" [level=3] [ref=e229]
+          - paragraph [ref=e230]: 马博会沉浸式体验AI摄影馆、外骨骼机器人，并通过《青马PB》完成三年之约的情感表达。
+    - generic [ref=e233]:
+      - heading "君乐宝×秦皇岛&石家庄" [level=2] [ref=e236]
+      - generic [ref=e237]: 2025年-2026年 | 科学营养，冠军领跑
+      - paragraph [ref=e238]: 君乐宝与《配速7.5》的合作，跳脱出传统产品露出，转向高端对话与情感共鸣。两年来合作内容累计互动超400万。
+      - generic [ref=e239]:
+        - article [ref=e240]:
+          - heading "2025年秦皇岛马拉松" [level=3] [ref=e241]
+          - paragraph [ref=e242]: 独家呈现《60 70 80跑者漫谈》，邀请三代跑者展开关于坚持、热爱与传承的跨龄对话，全网转发5.7万次。
+        - article [ref=e243]:
+          - heading "2026年石家庄马拉松" [level=3] [ref=e244]
+          - paragraph [ref=e245]: 推出《奔跑的奇迹》访谈，并以朱迅系列短视频持续扩大品牌情感连接。
+    - generic [ref=e248]:
+      - heading "劲酒×青岛" [level=2] [ref=e251]
+      - generic [ref=e252]: 2023年 | 与爱同行，共赴美好
+      - paragraph [ref=e253]: 以“与爱同行，共赴美好”为活动主题，鼓励大家用跑步的方式陪伴亲友爱人，畅享与所爱之人相处的欢乐时光。
+      - article [ref=e255]:
+        - heading "项目成果" [level=3] [ref=e256]
+        - paragraph [ref=e257]: 该场直播全网观看量达到482.8万，为后续品牌合作奠定了高标准的制作与传播范式。
+  - generic [ref=e118]:
+    - strong [ref=e119]: 配速7.5
+    - paragraph [ref=e120]: 央视级体育内容IP × 城市马拉松 × 品牌营销解决方案
+    - paragraph [ref=e121]: 中央广播电视总台 · 文艺节目中心
+    - generic [ref=e122]: © 2026 配速7.5 All rights reserved

@@ -1,0 +1,71 @@
+- main [ref=e4]:
+  - region "配速7.5 海尔 2023 青岛马拉松" [ref=e5]:
+    - img "配速7.5 青岛马拉松传播海报" [ref=e6]
+  - navigation "内容导航" [ref=e7]:
+    - button "📊 超燃数据" [ref=e8] [cursor=pointer]:
+      - generic [ref=e9]: 📊
+      - generic [ref=e10]: 超燃数据
+    - button "🎬 内容矩阵" [ref=e11] [cursor=pointer]:
+      - generic [ref=e12]: 🎬
+      - generic [ref=e13]: 内容矩阵
+    - button "🤝 合作品牌" [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: 🤝
+      - generic [ref=e16]: 合作品牌
+    - button "⭐ 嘉宾阵容" [active] [ref=e17] [cursor=pointer]:
+      - generic [ref=e18]: ⭐
+      - generic [ref=e19]: 嘉宾阵容
+  - generic [ref=e20]:
+    - paragraph [ref=e199]: 多元嘉宾矩阵，覆盖全年龄段与不同圈层，为品牌提供丰富的叙事视角。
+    - generic [ref=e200]:
+      - heading "总台主持人" [level=2] [ref=e202]
+      - article [ref=e203]:
+        - generic [ref=e205]:
+          - heading "朱迅" [level=3] [ref=e206]
+          - paragraph [ref=e207]:
+            - text: 连续4年主理人，不止是主持人，更是跑者。个人视频号产出《青马PB》《跑者说·迅》《石马安全PB》等爆款系列，金句
+            - strong [ref=e208]: “把自己活成一道光”
+            - text: 引爆全网。
+          - generic [ref=e209]:
+            - generic [ref=e210]: 主理人
+            - generic [ref=e211]: 跑者
+            - generic [ref=e212]: 金句制造机
+    - generic [ref=e213]:
+      - heading "传奇跑者与企业家" [level=2] [ref=e215]
+      - generic [ref=e216]:
+        - article [ref=e217]:
+          - generic [ref=e218]:
+            - heading "埃鲁德·基普乔格" [level=3] [ref=e219]
+            - paragraph [ref=e220]: 马拉松世界纪录保持者，2026年加入《奔跑的奇迹》，注入“人类无极限”精神。
+            - text: 世界纪录保持者
+        - article [ref=e221]:
+          - generic [ref=e222]:
+            - heading "魏立华" [level=3] [ref=e223]
+            - paragraph [ref=e224]: 60后跑者，企业家真实跑者形象，跨龄对话代表。
+            - text: 60后企业家
+        - article [ref=e225]:
+          - generic [ref=e226]:
+            - heading "励建安" [level=3] [ref=e227]
+            - paragraph [ref=e228]: 著名康复医学专家，为运动健康板块加持。
+            - text: 康复医学专家
+        - article [ref=e229]:
+          - generic [ref=e230]:
+            - heading "杨洪滨" [level=3] [ref=e231]
+            - paragraph [ref=e232]: 80后跑者代表，拉近品牌距离。
+            - text: 80后跑者
+    - generic [ref=e233]:
+      - heading "多元主持&加油团" [level=2] [ref=e235]
+      - generic [ref=e236]:
+        - article [ref=e237]:
+          - heading "文艺节目中心主持人宫岩、周宇等" [level=3] [ref=e238]
+          - paragraph [ref=e239]: 初代直播阵容，奠定项目基调
+        - article [ref=e240]:
+          - heading "左琰、宋宇豪、苌道勤" [level=3] [ref=e241]
+          - paragraph [ref=e242]: 2024海尔青岛马拉松加油团，央视青年主持，年轻化表达，触达Z世代跑圈。
+          - generic [ref=e243]:
+            - generic [ref=e244]: 青年主持
+            - generic [ref=e245]: Z世代
+  - generic [ref=e82]:
+    - strong [ref=e83]: 配速7.5
+    - paragraph [ref=e84]: 央视级体育内容IP × 城市马拉松 × 品牌营销解决方案
+    - paragraph [ref=e85]: 中央广播电视总台 · 文艺节目中心
+    - generic [ref=e86]: © 2026 配速7.5 All rights reserved

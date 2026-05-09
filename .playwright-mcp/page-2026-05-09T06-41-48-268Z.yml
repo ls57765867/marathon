@@ -1,0 +1,93 @@
+- main [ref=e4]:
+  - region "配速7.5 海尔 2023 青岛马拉松" [ref=e5]:
+    - img "配速7.5 青岛马拉松传播海报" [ref=e6]
+  - navigation "内容导航" [ref=e7]:
+    - button "📊 超燃数据" [ref=e8] [cursor=pointer]:
+      - generic [ref=e9]: 📊
+      - generic [ref=e10]: 超燃数据
+    - button "🎬 内容矩阵" [active] [ref=e11] [cursor=pointer]:
+      - generic [ref=e12]: 🎬
+      - generic [ref=e13]: 内容矩阵
+    - button "🤝 合作品牌" [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: 🤝
+      - generic [ref=e16]: 合作品牌
+    - button "⭐ 嘉宾阵容" [ref=e17] [cursor=pointer]:
+      - generic [ref=e18]: ⭐
+      - generic [ref=e19]: 嘉宾阵容
+  - generic [ref=e20]:
+    - generic [ref=e21]:
+      - heading "一、品牌定制直播——沉浸式赛事狂欢" [level=2] [ref=e24]
+      - generic [ref=e25]:
+        - article [ref=e26]:
+          - heading "#与爱同行，共赴美好# （2023劲酒）" [level=3] [ref=e27]
+          - paragraph [ref=e28]: 朱迅与跑友家庭同跑，将品牌温情与健康理念融合，打造「家庭跑」主题直播。
+        - article [ref=e30]:
+          - heading "#奔跑海尔 乘风向上# （2023、2024海尔）" [level=3] [ref=e31]
+          - paragraph [ref=e32]: 将海尔智慧家庭场景植入赛道，从赛事包揭秘到跑者之家，让品牌成为跑者的「隐形陪跑员」。
+    - generic [ref=e34]:
+      - heading "二、系列短视频——多元主题叙事，覆盖跑者全场景" [level=2] [ref=e37]
+      - generic [ref=e39]:
+        - heading "1、赛事纪实类：还原马拉松最真实的热血与陪伴" [level=3] [ref=e40]
+        - generic [ref=e41]:
+          - article [ref=e42]:
+            - heading "赛事包“大揭秘”" [level=4] [ref=e43]
+            - paragraph [ref=e44]: 朱迅开箱参赛包，带出品牌补给、装备，自然种草。
+            - text: （2024年青马、2025青马）
+          - article [ref=e46]:
+            - heading "《青马回忆录》Vlog" [level=4] [ref=e47]
+            - paragraph [ref=e48]: 记录跑道上不同年龄跑者的热爱，传递品牌陪伴感。
+            - text: （2024年青马）
+          - article [ref=e50]:
+            - heading "赛前集结 & 现场Vlog" [level=4] [ref=e51]
+            - paragraph [ref=e52]: 从早餐准备到冲线时刻，沉浸式展现马拉松当天的完整故事线。
+            - text: （2025秦马）
+      - generic [ref=e55]:
+        - heading "2、产品场景类：让功能自然种草" [level=3] [ref=e56]
+        - paragraph [ref=e57]: 以「赛前-赛中-赛后」为主线，让智能家电成为跑者故事的一部分。（2025青马）
+        - generic [ref=e58]:
+          - article [ref=e59]:
+            - heading "洗护篇" [level=4] [ref=e60]
+            - paragraph [ref=e61]: 赛前战袍分开洗护，焕新开跑。
+          - article [ref=e63]:
+            - heading "沐浴篇" [level=4] [ref=e64]
+            - paragraph [ref=e65]: 运动后健康用水，海尔热水器保驾护航。
+          - article [ref=e67]:
+            - heading "空气篇" [level=4] [ref=e68]
+            - paragraph [ref=e69]: 赛前安睡妙招，海尔空调助你睡个好觉。
+          - article [ref=e71]:
+            - heading "饮食篇" [level=4] [ref=e72]
+            - paragraph [ref=e73]: 赛前饮食健康攻略，海尔冰箱护航营养。
+      - generic [ref=e76]:
+        - heading "3、科技体验类：科技赋能运动未来" [level=3] [ref=e77]
+        - generic [ref=e78]:
+          - article [ref=e79]:
+            - heading "马博会奇遇记" [level=4] [ref=e80]
+            - paragraph [ref=e81]: 朱迅探访海尔AI摄影馆、AI运动外骨骼机器人，解锁科技跑步新体验。
+            - text: （2026青马）
+          - article [ref=e83]:
+            - heading "跑者之家探访" [level=4] [ref=e84]
+            - paragraph [ref=e85]: AI智慧生活体验，将家电功能转化为「跑后恢复」解决方案。
+            - text: （2025青马、2026青马）
+      - generic [ref=e88]:
+        - heading "4、情感哲思类：用跑步金句破圈，打动人心" [level=3] [ref=e89]
+        - generic [ref=e90]:
+          - article [ref=e91]:
+            - paragraph [ref=e92]: “如果你被生活压得喘不过气，跑步会教会你呼吸；当你觉得无法呼吸的时候，就调整你的配速。”
+          - article [ref=e93]:
+            - paragraph [ref=e94]: “我将见你未见的世界，写你未写的诗篇。”
+          - article [ref=e95]:
+            - paragraph [ref=e96]: “做人知行合一，做事知难而进，生活知足常乐。”
+    - generic [ref=e97]:
+      - heading "三、高端访谈——精神共鸣" [level=2] [ref=e100]
+      - generic [ref=e101]:
+        - article [ref=e102]:
+          - heading "《一场跑者之间的对话——60 70 80跑友漫谈》 （2025秦皇岛）" [level=3] [ref=e104]
+          - paragraph [ref=e105]: 三代跑者对话马拉松与人生，金句频出。
+        - article [ref=e106]:
+          - heading "《奔跑的奇迹》 （2026石家庄）" [level=3] [ref=e108]
+          - paragraph [ref=e109]: 基普乔格、魏立华、励建安、朱迅同台，探讨个体、企业与人类的奇迹。
+  - generic [ref=e110]:
+    - strong [ref=e111]: 配速7.5
+    - paragraph [ref=e112]: 央视级体育内容IP × 城市马拉松 × 品牌营销解决方案
+    - paragraph [ref=e113]: 中央广播电视总台 · 文艺节目中心
+    - generic [ref=e114]: © 2026 配速7.5 All rights reserved
