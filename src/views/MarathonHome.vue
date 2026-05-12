@@ -1,5 +1,5 @@
 <template>
-  <main class="marathon-page">
+  <main class="marathon-page" @click="onImageClick">
     <section class="hero-banner" aria-label="配速7.5 海尔 2023 青岛马拉松">
       <img class="hero-image" :src="heroImage" alt="配速7.5 青岛马拉松传播海报" />
     </section>
@@ -11,7 +11,7 @@
         class="tab-button"
         :class="{ active: activeTab === tab.key }"
         type="button"
-        @click="activeTab = tab.key"
+        @click="switchTab(tab.key)"
       >
         <span class="tab-icon">{{ tab.icon }}</span>
         <span>{{ tab.label }}</span>
@@ -218,11 +218,44 @@
                 v-if="group.items && group.items.length"
                 :class="group.items.length === 4 ? 'small-card-grid' : 'content-card-list'"
               >
-                <article v-for="item in group.items" :key="item.title" class="content-card">
-                  <h3>{{ item.title }}</h3>
-                  <p>{{ item.desc }}</p>
-                  <span v-if="item.year">{{ item.year }}</span>
-                  <img class="wide-image compact" :src="item.image || heroImage" alt="" />
+                <article
+                  v-for="item in group.items"
+                  :key="item.title"
+                  class="content-card"
+                  :class="{ 'card-horizontal': group.layout === 'horizontal' }"
+                >
+                  <template v-if="group.layout === 'horizontal'">
+                    <div class="card-images" :class="{ 'grid-2': item.images.length >= 2 }">
+                      <img
+                        v-for="(img, i) in item.images"
+                        :key="i"
+                        class="wide-image compact"
+                        :style="{ objectFit: group.imageFit || 'cover' }"
+                        :src="img"
+                        alt=""
+                      />
+                    </div>
+                    <div class="card-text">
+                      <h3>{{ item.title }}</h3>
+                      <p>{{ item.desc }}</p>
+                      <span v-if="item.year">{{ item.year }}</span>
+                    </div>
+                  </template>
+                  <template v-else>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.desc }}</p>
+                    <span v-if="item.year">{{ item.year }}</span>
+                    <div class="card-images" :class="{ 'grid-2': item.images.length >= 2 }">
+                      <img
+                        v-for="(img, i) in item.images"
+                        :key="i"
+                        class="wide-image compact"
+                        :style="{ objectFit: group.imageFit || 'cover' }"
+                        :src="img"
+                        alt=""
+                      />
+                    </div>
+                  </template>
                 </article>
               </div>
 
@@ -258,9 +291,17 @@
               :viewport="inViewOptions"
               :transition="panelTransition(index + 1)"
             >
-              <img class="wide-image compact" style="max-height: 700px" :src="item.image" alt="" />
+              <div class="card-images" :class="{ 'grid-2': item.images.length >= 2 }">
+                <img
+                  v-for="(img, i) in item.images"
+                  :key="i"
+                  class="wide-image compact"
+                  :src="img"
+                  alt=""
+                />
+              </div>
               <h3>
-                {{ item.title }} <small>{{ item.year }}</small>
+                {{ item.title }}
               </h3>
               <p>{{ item.desc }}</p>
             </Motion>
@@ -302,7 +343,15 @@
 
             <p v-if="brand.callout" class="brand-callout" v-html="formatBrandText(brand.callout)"></p>
             <p v-if="brand.closing" class="brand-closing">{{ brand.closing }}</p>
-            <img v-if="brand.image" class="brand-image" :src="brand.image" :alt="brand.title" />
+            <div v-if="brand.images && brand.images.length" class="brand-images" :class="{ 'grid-2': brand.images.length >= 2 }">
+              <img
+                v-for="(img, i) in brand.images"
+                :key="i"
+                class="brand-image"
+                :src="img"
+                :alt="brand.title"
+              />
+            </div>
           </section>
         </Motion>
       </template>
@@ -340,8 +389,7 @@
             <div class="host-content">
               <h3>朱迅</h3>
               <p>
-                连续4年主理人，不止是主持人，更是跑者。个人视频号产出《青马PB》《跑者说·迅》《石马安全PB》等爆款系列，金句
-                <strong>“把自己活成一道光”</strong>引爆全网。
+                连续4年主理人，不止是主持人，更是跑者。个人视频号产出《青马PB》《跑者说·迅》《石马安全PB》等爆款系列，真挚表达激励众多跑者。
               </p>
               <div class="tag-row">
                 <span>主理人</span>
@@ -396,7 +444,7 @@
         >
           <div class="section-title tone-light">
             <span></span>
-            <h2>多元主持&加油团</h2>
+            <h2>元气加油团</h2>
           </div>
           <div class="quote-list">
             <Motion
@@ -406,22 +454,8 @@
               :viewport="inViewOptions"
               :transition="panelTransition(1)"
             >
-              <h3>文艺节目中心主持人宫岩、周宇等</h3>
-              <p>初代直播阵容，奠定项目基调</p>
-            </Motion>
-            <Motion
-              as="article"
-              :initial="{ opacity: 0, y: 14 }"
-              :whileInView="{ opacity: 1, y: 0 }"
-              :viewport="inViewOptions"
-              :transition="panelTransition(2)"
-            >
               <h3>左琰、宋宇豪、苌道勤</h3>
-              <p>2024海尔青岛马拉松加油团，央视青年主持，年轻化表达，触达Z世代跑圈。</p>
-              <div class="tag-row soft">
-                <span>青年主持</span>
-                <span>Z世代</span>
-              </div>
+              <p>2024海尔青岛马拉松加油团，年轻化表达，为赛道注入蓬勃朝气。</p>
             </Motion>
           </div>
           <Motion
@@ -436,6 +470,12 @@
         </Motion>
       </template>
     </section>
+
+    <Teleport to="body">
+      <div v-if="lightboxImage" class="lightbox-overlay" @click="closeLightbox">
+        <img :src="lightboxImage" class="lightbox-image" @click.stop alt="" />
+      </div>
+    </Teleport>
 
     <footer class="site-footer">
       <strong>配速<span>7.5</span></strong>
@@ -452,7 +492,7 @@
   type ContentGroupItem = {
     title: string
     desc: string
-    image: string
+    images: string[]
     year?: string
   }
 
@@ -461,6 +501,8 @@
     intro?: string
     items?: ContentGroupItem[]
     quote?: string[]
+    imageFit?: 'cover' | 'contain'
+    layout?: 'vertical' | 'horizontal'
   }
 
   type BrandTimelineItem = {
@@ -476,17 +518,34 @@
     summary?: string
     callout?: string
     closing?: string
-    image?: string
+    images?: string[]
     timeline: BrandTimelineItem[]
   }
 
   const heroImage = '/imgs/pace-7-5/home-hero/pace-7-5.webp'
-  const jinjiu2023 = '/imgs/pace-7-5/2023-jingjiu-health-run/2023-jingjiu-health-run-live-key-visual.webp'
-  const shijiazhuang2026 = '/imgs/pace-7-5/2026-shijiazhuang-marathon/2026-shijiazhuang-marathon-interview.webp'
-  const hostImage = '/imgs/pace-7-5/2023-qingdao-marathon-live-key-visual.webp'
-  const guestImage = '/imgs/pace-7-5/2026-shijiazhuang-marathon/2026-shijiazhuang-marathon-interview.webp'
-  const cheerImage = '/imgs/pace-7-5/2024-qingdao-marathon/2024-qingdao-marathon-cheer-squad-visual.webp'
+  const hostImage = '/imgs/pace-7-5/new/4-1 朱迅大.jpeg'
+  const guestImage = '/imgs/pace-7-5/new/4-2基普乔格大.jpeg'
+  const cheerImage = '/imgs/pace-7-5/new/4-6加油团.jpg'
   const activeTab = ref('data')
+  const switchTab = (key: string) => {
+    activeTab.value = key
+    const el = document.querySelector('.content-shell')
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 30
+      window.scrollTo({ top })
+    }
+  }
+
+  const lightboxImage = ref<string | null>(null)
+  const onImageClick = (e: MouseEvent) => {
+    const target = e.target as HTMLElement
+    if (target.tagName === 'IMG') {
+      lightboxImage.value = (target as HTMLImageElement).src
+    }
+  }
+  const closeLightbox = () => {
+    lightboxImage.value = null
+  }
   const easeOut = [0.22, 1, 0.36, 1] as const
   const inViewOptions = { once: true, amount: 0.24 }
   const highlightHover = {
@@ -593,21 +652,25 @@
   ]
 
   const hotData = [
-    { title: '单场直播最高观看', value: '482.8万', image: jinjiu2023 },
-    { title: '单条短视频最高互动', value: '179.7万', image: heroImage },
-    { title: '单场访谈最高互动', value: '18.7万', image: shijiazhuang2026 }
+    {
+      title: '《配速7.5》"中国劲酒·健康跑中国"定制直播',
+      value: '482.8万',
+      image: '/imgs/pace-7-5/new/1-1直播  劲酒健康跑.jpg'
+    },
+    { title: '单条短视频最高互动', value: '179.7万', image: '/imgs/pace-7-5/new/1-2短视频 跑者说 迅大.jpeg' },
+    { title: '单场访谈最高互动', value: '18.7万', image: '/imgs/pace-7-5/new/1-3《奔跑的奇迹》访谈.jpg' }
   ]
 
   const liveStories = [
     {
       title: '#与爱同行，共赴美好#',
-      desc: '朱迅与跑友家庭同跑，将品牌温情与健康理念融合，打造「家庭跑」主题直播。',
-      image: '/imgs/pace-7-5/2023-jingjiu-health-run/2023-jingjiu-health-run-live-key-visual.webp'
+      desc: '朱迅与跑友同跑，将品牌温情与健康理念融合，鼓励大家用跑步的方式陪伴亲友爱人，畅享与所爱之人相处的欢乐时光。',
+      image: '/imgs/pace-7-5/new/2-1劲酒健康跑直播主视觉大.jpeg'
     },
     {
       title: '#奔跑海尔 乘风向上#',
       desc: '将海尔智慧家庭场景植入赛道，从赛事包揭秘到跑者之家，让品牌成为跑者的「隐形陪跑员」。',
-      image: '/imgs/pace-7-5/2024-qingdao-marathon/2024-qingdao-marathon-live-key-visual-horizontal.webp'
+      image: '/imgs/pace-7-5/new/2-2青马直播主视觉-竖大.jpeg'
     }
   ]
 
@@ -616,74 +679,80 @@
       title: '1、赛事纪实类：还原马拉松最真实的热血与陪伴',
       items: [
         {
-          title: '赛事包“大揭秘”',
-          desc: '朱迅开箱参赛包，带出品牌补给、装备，自然种草。',
-          year: '（2024年青马、2025青马）',
-          image: '/imgs/pace-7-5/2024-qingdao-marathon/photos/photo-8481713679747.webp'
+          title: '赛事包”大揭秘”',
+          desc: '朱迅开箱参赛包，突出品牌的专业补给。',
+          images: ['/imgs/pace-7-5/new/2-3-1参赛包大.jpeg', '/imgs/pace-7-5/new/2-3-2参赛包2大.jpeg']
         },
         {
-          title: '《青马回忆录》Vlog',
+          title: '赛道群像',
           desc: '记录跑道上不同年龄跑者的热爱，传递品牌陪伴感。',
-          year: '（2024年青马）',
-          image: '/imgs/pace-7-5/2024-qingdao-marathon/photos/photo-8591713680227.webp'
-        },
-        {
-          title: '赛前集结 & 现场Vlog',
-          desc: '从早餐准备到冲线时刻，沉浸式展现马拉松当天的完整故事线。',
-          year: '（2025秦马）',
-          image: '/imgs/pace-7-5/2024-qingdao-marathon/photos/photo-8471713679745.webp'
+          images: ['/imgs/pace-7-5/new/2-4-1赛道群像.jpg', '/imgs/pace-7-5/new/2-4-2赛道群像大.jpeg']
         }
       ]
     },
     {
       title: '2、产品场景类：让功能自然种草',
-      intro: '以「赛前-赛中-赛后」为主线，让智能家电成为跑者故事的一部分。（2025青马）',
+      imageFit: 'cover',
+      intro: '以"赛前-赛中-赛后"为主线，让智能家电成为跑者故事的一部分。',
       items: [
         {
           title: '洗护篇',
           desc: '赛前战袍分开洗护，焕新开跑。',
-          image: '/imgs/pace-7-5/2026-qingdao-marathon/qingdao-marathon-here-i-come/video-covers/first-video-16x9.webp'
+          images: ['/imgs/pace-7-5/new/2-5-1洗护篇大.jpeg']
         },
         {
           title: '沐浴篇',
           desc: '运动后健康用水，海尔热水器保驾护航。',
-          image: '/imgs/pace-7-5/2026-qingdao-marathon/qingdao-marathon-here-i-come/video-covers/first-video-16x9.webp'
+          images: ['/imgs/pace-7-5/new/2-5-2沐浴篇大.jpeg']
         },
         {
           title: '空气篇',
           desc: '赛前安睡妙招，海尔空调助你睡个好觉。',
-          image: '/imgs/pace-7-5/2026-qingdao-marathon/qingdao-marathon-here-i-come/video-covers/first-video-16x9.webp'
+          images: ['/imgs/pace-7-5/new/2-5-3空气篇大.jpeg']
         },
         {
           title: '饮食篇',
           desc: '赛前饮食健康攻略，海尔冰箱护航营养。',
-          image: '/imgs/pace-7-5/2026-qingdao-marathon/qingdao-marathon-here-i-come/video-covers/first-video-16x9.webp'
+          images: ['/imgs/pace-7-5/new/2-5-4饮食篇大.jpeg']
         }
       ]
     },
     {
       title: '3、科技体验类：科技赋能运动未来',
+      imageFit: 'cover',
       items: [
         {
           title: '马博会奇遇记',
           desc: '朱迅探访海尔AI摄影馆、AI运动外骨骼机器人，解锁科技跑步新体验。',
-          year: '（2026青马）',
-          image: '/imgs/pace-7-5/2026-qingdao-marathon/2026-qingdao-marathon-key-visual-horizontal.webp'
+          images: ['/imgs/pace-7-5/new/2-6-1马博会大.jpeg', '/imgs/pace-7-5/new/2-6-2马博会大.jpeg']
         },
         {
           title: '跑者之家探访',
-          desc: 'AI智慧生活体验，将家电功能转化为「跑后恢复」解决方案。',
-          year: '（2025青马、2026青马）',
-          image: '/imgs/pace-7-5/2026-qingdao-marathon/qingdao-marathon-here-i-come/video-covers/first-video-16x9.webp'
+          desc: '打卡海尔"智跑之家"，智能科技搞定跑后琐事。',
+          images: ['/imgs/pace-7-5/new/2-7-1跑者之家大.jpeg', '/imgs/pace-7-5/new/2-7-2跑者之家大.jpeg']
         }
       ]
     },
     {
       title: '4、情感哲思类：用跑步金句破圈，打动人心',
-      quote: [
-        '“如果你被生活压得喘不过气，跑步会教会你呼吸；当你觉得无法呼吸的时候，就调整你的配速。”',
-        '“我将见你未见的世界，写你未写的诗篇。”',
-        '“做人知行合一，做事知难而进，生活知足常乐。”'
+      imageFit: 'cover',
+      layout: 'horizontal',
+      items: [
+        {
+          title: '《青马回顾》',
+          desc: '”如果你被生活压得喘不过气，跑步会教会你呼吸；当你觉得无法呼吸的时候，就调整你的配速。慢下来，美好的东西都是缓慢生长的”。',
+          images: ['/imgs/pace-7-5/new/2-8-1青马回顾大.jpeg']
+        },
+        {
+          title: '《跑者说·迅》',
+          desc: '”做人知行合一，做事知难而进，生活知足常乐””把自己活成一道光”等金句，引发情感共鸣。',
+          images: ['/imgs/pace-7-5/new/2-8-2跑者说大.jpeg']
+        },
+        {
+          title: '母亲节特别策划',
+          desc: '”我将见你未见的世界，写你未写的诗篇”。将马拉松献给妈妈，情感穿透全网，抖音点赞25.9万。',
+          images: ['/imgs/pace-7-5/new/2-8-3母亲节大.jpeg']
+        }
       ]
     }
   ]
@@ -691,15 +760,23 @@
   const interviewStories = [
     {
       title: '《一场跑者之间的对话——60 70 80跑友漫谈》',
-      year: '（2025秦皇岛）',
-      desc: '三代跑者对话马拉松与人生，金句频出。',
-      image: '/imgs/pace-7-5/2025-qinhuangdao-marathon/interview-cover.webp'
+      desc: '60后企业家魏立华、70后朱迅、80后杨洪滨，三代跑者对话马拉松与人生，金句频出。',
+      images: [
+        '/imgs/pace-7-5/new/2-9-1 跑友漫谈大.jpeg',
+        '/imgs/pace-7-5/new/2-9-2 跑友漫谈.jpg',
+        '/imgs/pace-7-5/new/2-9-3跑友漫谈.jpg',
+        '/imgs/pace-7-5/new/2-9-4跑友漫谈.jpg'
+      ]
     },
     {
       title: '《奔跑的奇迹》',
-      year: '（2026石家庄）',
-      desc: '基普乔格、魏立华、励建安、朱迅同台，探讨个体、企业与人类的奇迹。',
-      image: '/imgs/pace-7-5/2026-shijiazhuang-marathon/2026-shijiazhuang-marathon-interview.webp'
+      desc: '基普乔格、魏立华、励建安、朱迅同台，探讨"个体的奇迹、企业的奇迹、人类的奇迹"。',
+      images: [
+        '/imgs/pace-7-5/new/2-10-1 奔跑的奇迹大.jpeg',
+        '/imgs/pace-7-5/new/2-10-2 奔跑的奇迹大.jpeg',
+        '/imgs/pace-7-5/new/2-10-3奔跑的奇迹大.jpeg',
+        '/imgs/pace-7-5/new/2-10-4奔跑的奇迹大.jpeg'
+      ]
     }
   ]
 
@@ -708,7 +785,7 @@
       title: '海尔×青岛马拉松',
       badge: '2023年-2026年 | 科技让奔跑更美好',
       tone: 'primary',
-      image: '/imgs/pace-7-5/2026-qingdao-marathon/2026-qingdao-marathon-key-visual-horizontal.webp',
+      images: ['/imgs/pace-7-5/new/3-1-1海尔大.jpeg', '/imgs/pace-7-5/new/3-1-2海尔大.jpeg'],
       timeline: [
         {
           title: '2023年',
@@ -734,22 +811,15 @@
       tone: 'soft',
       summary:
         '君乐宝与《配速7.5》的合作，跳脱出传统产品露出，转向高端对话与情感共鸣。两年来，君乐宝合作内容累计互动超400万，成功树立了乳业品牌在马拉松圈层中的领军地位。',
-      image: '/imgs/pace-7-5/2026-shijiazhuang-marathon/interview-remix/2026-shijiazhuang-marathon-remix-cover-horizontal.webp',
+      images: ['/imgs/pace-7-5/new/3-2-1 君乐宝大.jpeg', '/imgs/pace-7-5/new/3-2-2君乐宝.jpg'],
       timeline: [
         {
           title: '2025年秦皇岛马拉松',
-          bullets: [
-            '君乐宝独家呈现15分钟访谈《60 70 80跑者漫谈》，邀请60后企业家魏立华、70后朱迅、80后杨洪滨，在海边展开关于坚持、热爱与传承的跨龄对话，全网转发5.7万次，成为跑圈年度精神食粮。',
-            '同期策划母亲节特别内容《这场马拉松献给妈妈》，朱迅真情告白引爆全网，抖音点赞25.9万。',
-            '海边朗诵《定风波》将苏轼诗词与跑步哲学融合，赋予品牌文化厚度。'
-          ]
+          text: '君乐宝独家呈现《一场跑者之间的对话——60 70 80跑者漫谈》，邀请60后企业家魏立华、70后朱迅、80后杨洪滨，在海边展开关于坚持、热爱与传承的跨龄对话，全网转发5.7万次，成为跑圈年度精神食粮。'
         },
         {
           title: '2026年石家庄马拉松',
-          bullets: [
-            '推出《奔跑的奇迹》访谈，邀请基普乔格、魏立华、励建安、朱迅同台，探讨“个体的奇迹、企业的奇迹、人类的奇迹”。',
-            '朱迅《家宴包饺子》《跑者说·迅》《石马安全PB》三条短视频接连成为爆款，“把自己活成一道光”激励无数跑者。'
-          ]
+          text: '推出《奔跑的奇迹》访谈，邀请基普乔格、魏立华、励建安、朱迅同台，探讨”个体的奇迹、企业的奇迹、人类的奇迹”。朱迅《家宴包饺子》《跑者说·迅》《石马安全PB》三条短视频接连成为爆款，”把自己活成一道光”激励无数跑者。'
         }
       ]
     },
@@ -761,7 +831,7 @@
       callout:
         '该场直播全网观看量达到482.8万，为后续所有品牌合作奠定了高标准的制作与传播范式。劲酒的先行者勇气与精准投入，成功验证了“总台IP+马拉松场景+品牌定制内容”的巨大商业价值，也为《配速7.5》后续三年爆发式增长打下坚实基础。',
       closing: '项目不仅实现了品牌声量的短期爆发，更沉淀了可复用的体育营销方法论，成为行业经典案例。',
-      image: '/imgs/pace-7-5/2023-jingjiu-health-run/2023-jingjiu-health-run-live-key-visual.webp',
+      images: ['/imgs/pace-7-5/new/3-3-1劲酒.jpg', '/imgs/pace-7-5/new/3-3-2劲酒.jpg'],
 
       timeline: []
     }
@@ -770,27 +840,27 @@
   const guests = [
     {
       name: '埃鲁德·基普乔格',
-      desc: '马拉松世界纪录保持者，2026年加入《奔跑的奇迹》，注入“人类无极限”精神。',
+      desc: '马拉松世界纪录保持者。',
       tag: '世界纪录保持者',
-      image: '/imgs/pace-7-5/2026-shijiazhuang-marathon/2026-shijiazhuang-marathon-interview.webp'
+      image: '/imgs/pace-7-5/new/4-2基普乔格大.jpeg'
     },
     {
       name: '魏立华',
       desc: '60后跑者，企业家真实跑者形象，跨龄对话代表。',
       tag: '60后企业家',
-      image: '/imgs/pace-7-5/2025-qinhuangdao-marathon/interview-cover.webp'
-    },
-    {
-      name: '励建安',
-      desc: '著名康复医学专家，为运动健康板块加持。',
-      tag: '康复医学专家',
-      image: '/imgs/pace-7-5/2026-shijiazhuang-marathon/interview-remix/2026-shijiazhuang-marathon-remix-cover-horizontal.webp'
+      image: '/imgs/pace-7-5/new/4-3魏立华大.jpeg'
     },
     {
       name: '杨洪滨',
       desc: '80后跑者代表，拉近品牌距离。',
       tag: '80后跑者',
-      image: '/imgs/pace-7-5/2026-shijiazhuang-marathon/2026-shijiazhuang-marathon-runner-talk.webp'
+      image: '/imgs/pace-7-5/new/4-4杨洪滨.jpg'
+    },
+    {
+      name: '励建安',
+      desc: '著名康复医学专家，为运动健康板块加持。',
+      tag: '康复医学专家',
+      image: '/imgs/pace-7-5/new/4-5励建安大.jpeg'
     }
   ]
 
@@ -1097,6 +1167,8 @@
     height: 100%;
     min-height: 112px;
     max-height: 300px;
+    object-fit: contain;
+    background: #f7f7f7;
   }
 
   .wide-image {
@@ -1105,10 +1177,11 @@
 
     &.compact {
       height: auto;
-      min-height: 112px;
-      max-height: 550px;
+      min-height: 220px;
+      max-height: none;
       margin-top: 10.5px;
       border-radius: 4px;
+      object-fit: cover;
     }
   }
 
@@ -1135,7 +1208,7 @@
   .accent-story {
     border-left: 4px solid #e91e63;
     padding-left: 14px;
-    min-height: 226px;
+    min-height: 300px;
     display: grid;
     grid-template-columns: minmax(220px, 38%) 1fr;
     gap: 18px;
@@ -1148,8 +1221,8 @@
     .story-image {
       width: 100%;
       height: 100%;
-      min-height: 180px;
-      max-height: 260px;
+      min-height: 280px;
+      max-height: none;
       border-radius: 7px;
       object-fit: cover;
       object-position: center;
@@ -1209,8 +1282,28 @@
     border: 1px solid #e0e0e0;
     border-radius: 7px;
     padding: 14px;
-    min-height: 191px;
+    min-height: 120px;
     overflow: hidden;
+
+    &.card-horizontal {
+      display: grid;
+      grid-template-columns: minmax(220px, 48%) 1fr;
+      gap: 14px;
+      align-items: start;
+      min-height: 240px;
+
+      .card-images {
+        margin-top: 0;
+        height: 100%;
+      }
+
+      .card-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+      }
+    }
 
     h3,
     h4,
@@ -1234,17 +1327,42 @@
 
   .small-card-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10.5px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
 
     .content-card {
-      min-height: 149px;
-      padding: 11.5px;
+      min-height: auto;
+      padding: 7px 8px;
+    }
+
+    .card-images {
+      margin-top: 6px;
+      gap: 4px;
     }
 
     .wide-image.compact {
       height: auto;
-      max-height: 550px;
+      min-height: 160px;
+      max-height: none;
+      object-fit: cover;
+    }
+  }
+
+  .card-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 10.5px;
+
+    &.grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wide-image.compact {
+      margin-top: 0;
+      min-height: 200px;
+      max-height: none;
+      height: 100%;
     }
   }
 
@@ -1327,11 +1445,22 @@
     color: #333;
   }
 
+  .brand-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 14px;
+
+    &.grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   .brand-image {
     display: block;
     width: 100%;
-    height: 450px;
-    max-height: 450px;
+    height: 100;
+    max-height: 100%;
     border-radius: 7px;
     object-fit: cover;
     object-position: center top;
@@ -1487,6 +1616,7 @@
     overflow: hidden;
     display: grid;
     grid-template-columns: 442px 1fr;
+    align-items: center;
     min-height: 787.766px;
   }
 
@@ -1539,8 +1669,7 @@
     display: flex;
     gap: 14px;
     align-items: flex-start;
-    height: 105.906px;
-    overflow: hidden;
+    min-height: 105.906px;
 
     h3,
     p {
@@ -1572,7 +1701,7 @@
 
   .footer-image {
     margin-top: 0;
-    height: 168px;
+    height: 100%;
   }
 
   .site-footer {
@@ -1601,6 +1730,16 @@
     }
   }
 
+  @media (max-width: 1100px) {
+    .small-card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-images.grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   @media (max-width: 820px) {
     .hero-banner {
       padding: 0;
@@ -1613,7 +1752,7 @@
     }
 
     .tab-bar {
-      justify-content: flex-start;
+      justify-content: center;
       gap: 18px;
       overflow-x: auto;
       overflow-y: hidden;
@@ -1639,9 +1778,40 @@
       padding: 18px;
     }
 
-    .platform-grid,
-    .small-card-grid,
+    .platform-grid {
+      grid-template-columns: repeat(3, 1fr);
+
+      .platform-item {
+        justify-content: flex-start;
+        padding-left: 16px;
+      }
+    }
+
     .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .small-card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card-images.grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .brand-images.grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .card-horizontal {
+      grid-template-columns: 1fr;
+    }
+
+    .content-card-list,
+    .accent-story,
+    .highlight-list,
+    .story-stack,
+    .guest-list {
       grid-template-columns: 1fr;
     }
 
@@ -1684,5 +1854,36 @@
     .host-image {
       min-height: 320px;
     }
+
+    .media-thumb {
+      max-height: 240px;
+    }
+
+    .accent-story {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 24px;
+  }
+
+  .lightbox-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 7px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+    cursor: default;
   }
 </style>
